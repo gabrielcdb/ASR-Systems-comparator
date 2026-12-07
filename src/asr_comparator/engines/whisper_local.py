@@ -34,9 +34,11 @@ class WhisperEngine(Engine):
 
 @register_engine
 class FasterWhisperEngine(Engine):
-    """CTranslate2 Whisper. Options: ``model`` (``base``), ``device`` (``cpu``; ``cuda``
-    or ``auto`` for GPU),
-    ``compute_type`` (``default``), ``beam_size`` (``5``)."""
+    """CTranslate2 Whisper.
+
+    Options: ``model`` (``base``), ``device`` (``cpu``; ``cuda`` or ``auto`` for GPU),
+    ``compute_type`` (``default``), ``beam_size`` (``5``).
+    """
 
     name = "faster-whisper"
     description = "faster-whisper running locally (CTranslate2)"
