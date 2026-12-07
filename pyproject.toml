@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asr-systems-comparator"
+version = "1.0.0"
+description = "Benchmark speech recognition engines (Whisper, OpenAI API, Julius, custom) on read-aloud sentence sets: WER, CER and latency."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "gabrielcdb" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["speech-recognition", "asr", "whisper", "julius", "wer", "benchmark"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Environment :: Console",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.0"]
+whisper = ["openai-whisper", "numpy"]
+faster-whisper = ["faster-whisper>=1.0"]
+record = ["sounddevice>=0.4"]
+dev = ["pytest>=8", "pytest-cov", "ruff>=0.6"]
+
+[project.scripts]
+asr-compare = "asr_comparator.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -m 'not hardware'"
+markers = [
+    "hardware: needs a microphone, a real engine, network access or an API key (deselected by default)",
+]
