@@ -8,7 +8,8 @@ substitution/deletion/insertion counts, **latency** and **real-time factor**.
 
 The project started as a script used to compare three recognisers for a voice-controlled
 game: a grammar-constrained [Julius](https://github.com/julius-speech/julius) model (fleet
-commands such as *"group three attack orange mothership"*), a custom dictation model and the
+commands such as *"group three attack orange mothership"*), a dictation model from Akinobu Lee's
+speech-recognition lab (Nagoya Institute of Technology, not publicly available) and the
 OpenAI Whisper API. It is now a small, tested package with pluggable engines.
 
 ## Features
@@ -116,7 +117,7 @@ Overall result ([full table](examples/legacy_rescored/summary.md)):
 | Engine | Commands (EN) WER | Story (EN, long) WER | Story (EN, short) WER | Story (FR) WER | All WER | All CER |
 |---|---:|---:|---:|---:|---:|---:|
 | julius-grammar | **16.5 %** | 100.0 % | 103.2 % | 100.0 % | 81.8 % | 67.7 % |
-| lee-ueno (custom dictation model) | 45.1 % | 13.6 % | 12.4 % | 97.8 % | 43.9 % | 25.6 % |
+| lee-ueno (Lee lab dictation model) | 45.1 % | 13.6 % | 12.4 % | 97.8 % | 43.9 % | 25.6 % |
 | openai-whisper-api | 41.2 % | **10.3 %** | **8.2 %** | **39.0 %** | **24.8 %** | **11.6 %** |
 
 As expected, the grammar-constrained recogniser is by far the best on the in-grammar commands
